@@ -48,6 +48,12 @@ export const SUMMARY = String(research.intro)
 
 // Name markers (*, dagger) are kept but escaped so they do not open Markdown emphasis.
 const mdEscape = (s: string) => s.replace(/\*/g, "\\*");
+// Current title and doctorate come from the records (exps.json, edus.json).
+const [, ROLE, SINCE] = String(exps[0].details[0]).match(/^(.*?),\s*(\d{4})\s*[–-]\s*Present$/) ?? [];
+const JOB_TITLE = String(ROLE ?? "").split(",")[0].trim();
+const [, PHD, PHD_YEAR] = String(edus[0].details[0]).match(/^(Ph\.D\. in [^(,]+?)\s*(?:\([^)]*\))?,\s*(\d{4})$/) ?? [];
+export const DOCTORATE = `${PHD}, ${String(edus[0].institution).split(",")[0]} (${PHD_YEAR})`;
+export { JOB_TITLE };
 const tags = (x: Item): string[] => (Array.isArray(x.top) ? x.top : x.top ? [x.top] : []);
 export const doi = (link?: string) =>
   link
@@ -86,15 +92,14 @@ export function counts() {
 
 export function llmsTxt(): string {
   const c = counts();
-  const [, role, since] = exps[0].details[0].match(/^(.*?),\s*(\d{4})\s*[–-]\s*Present$/) ?? [];
   return `# Hyunwoo Park
 
-> Hyunwoo Park (박현우) is a Professor at the Graduate School of Data Science, Seoul National University. ${SUMMARY}
+> Hyunwoo Park (박현우) is a ${JOB_TITLE} at the Graduate School of Data Science, Seoul National University. ${SUMMARY}
 
-- Current position: ${role}, Seoul National University, Seoul, South Korea (since ${since})
+- Current position: ${ROLE}, Seoul National University, Seoul, South Korea (since ${SINCE})
 - Research topics: ${TOPICS.join("; ")}
 - Record: ${c.journal} journal articles (${c.utdFt} in UTD24/FT50 journals) and ${c.selectedProceedings} selected conference contributions
-- Ph.D. in Industrial Engineering, Georgia Institute of Technology (2015)
+- ${DOCTORATE}
 - Contact: hyunwoopark@snu.ac.kr
 
 ## Profile
@@ -187,7 +192,7 @@ export function jsonLd(): Item {
     alternateName: ["박현우", "Hyun-Woo Park"],
     givenName: "Hyunwoo",
     familyName: "Park",
-    jobTitle: "Professor",
+    jobTitle: JOB_TITLE,
     description: SUMMARY,
     knowsAbout: TOPICS,
     worksFor: { "@type": "Organization", name: "Seoul National University", url: "https://snu.ac.kr" },
@@ -197,7 +202,7 @@ export function jsonLd(): Item {
       { "@type": "CollegeOrUniversity", name: "University of California, Berkeley" },
       { "@type": "CollegeOrUniversity", name: "Seoul National University" },
     ],
-    hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: "Ph.D. in Industrial Engineering, Georgia Institute of Technology (2015)" },
+    hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: DOCTORATE },
     award: awards.filter((x) => x.type === "award").map((x) => `${x.title}, ${x.awarder} (${x.year})`),
     url: SITE,
     email: "hyunwoopark@snu.ac.kr",

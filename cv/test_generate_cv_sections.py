@@ -200,6 +200,14 @@ class CvGenerationTests(unittest.TestCase):
     self.assertIn('2010\u00a0\u2013\u00a02012', line)
     self.assertTrue(service_text('Board Member 2025-Present').endswith('2025\u00a0\u2013\u00a0Present'))
 
+  def test_template_year_ranges_use_the_same_style(self):
+    import re
+    text = (DATA.parent.parent / 'cv' / 'CV_template.Rmd').read_text()
+    ranges = re.findall(r'\b(?:19|20)\d{2}\s*(?:--|-|\u2013)\s*(?:(?:19|20)\d{2}|Present)\b', text)
+    self.assertTrue(ranges)
+    for found in ranges:
+      self.assertRegex(found, r'^\d{4}\u00a0\u2013\u00a0(\d{4}|Present)$')
+
   def test_public_funding_is_explicitly_curated(self):
     records = json.loads((DATA / 'awards.json').read_text())['items']
     actual = {item['title'] for item in records if item['type'] == 'grant'}

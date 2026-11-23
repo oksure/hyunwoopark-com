@@ -130,7 +130,7 @@ export default function KrCvClient() {
 
               <CvSection eyebrow="Research Portfolio" title="주요 연구과제">
                 <CvCluster cap="AI 정책과 사회적 영향." items="인간 전문성과 알고리즘을 잇는 협력적 의사결정 정책 연구 (교육부 SSK, 2025–2028), 경제안보 지수개발과 리스크 분석 (서울대 국가미래전략원, 2022–2026), AI 공존 사회 연구와 행정안전부 조직관리 개선 연구 (2026)" />
-                <CvCluster cap="AI 핵심 역량." items="초거대 AI 모델 및 플랫폼 최적화 센터 (과기정통부 선도연구센터 ERC, 2023–2026), 그래프 신경망 기반 창업생태계와 공급사슬망 구조분석 (과기정통부 우수신진연구, 2022–2027)" />
+                <CvCluster cap="AI 핵심 역량." items="Physical AI 국가연구소(NRL 2.0) 인간가치 분과(TC4) 공동리더 (과기정통부, 2026–), 초거대 AI 모델 및 플랫폼 최적화 센터 (과기정통부 선도연구센터 ERC, 2023–2026), 그래프 신경망 기반 창업생태계와 공급사슬망 구조분석 (과기정통부 우수신진연구, 2022–2027)" />
                 <CvCluster cap="AI 인재양성." items="LLM 기반 생성 AI 인재양성 (과기정통부 IITP, 2024–2027), 의료 인공지능 특화 융합인재 양성 (보건복지부, 2025–2026), 군 작전 AI 의사결정 지원 체계 (과기정통부 IITP, 2026)" />
                 <CvCluster cap="제조와 산업 AX." items="삼성전자 반도체 FAB 공급망 및 공정 품질 AI 시스템 개발 (2023–2026), 해양 산업 데이터 이상탐지 연구 시리즈 (해양수산부, 선박해양플랜트연구소, 2021–2026), 해외송금 이상거래 탐지(FDS) (서울시, 2021–2026)" />
                 <CvCluster cap="의약품 제조 품질과 규제 AI." items="미국 FDA 의약품 제조 품질 연구 과제 (미국 FDA, 2018–2021), 멀티오믹스 AI 의약품 효능과 부작용 예측 (식약처, 2026)" />
@@ -142,7 +142,7 @@ export default function KrCvClient() {
               <CvSection eyebrow="Public & Advisory" title="정부, 공공, 자문">
                 <CvList items={[
                   { text: "외교부 외교 AI 외부 전문가 자문단 위원", year: "2025–" },
-                  { text: "Physical AI 국가연구소(NRL 2.0) 인간가치 분과(TC4) 공동리더", year: "2026–" },
+                  { text: "산업통상부 M.AX 얼라이언스 데이터 분과 공동위원장", year: "2026–" },
                   { text: "SK하이닉스 VPP 자문교수", year: "2026" },
                   { text: "Y-KAST 정책연구: 차세대리포트, 정책소위원회, 한림원의 창 좌담", year: "2025–2026" },
                 ]} />

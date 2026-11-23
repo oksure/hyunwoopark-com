@@ -145,8 +145,8 @@ Types: `award`, `fellowship`, `grant`
 
 ### Awards vs. grants (awards.json)
 - The 2002 presidential award (21세기를 이끌 우수인재상) is already listed as "Presidential Scholar". Do not add it again under a translated name.
-- Grants use `awarder` for the role ("PI" / "Co-PI"). Every approved funding record carries `special: true`, Co-PI included, so the role label is bold. H-PAIR NRL 2.0 (Co-PI, approved 2026-11-23) moved here from service; do not list it under Advisory and Policy as well.
-- Year ranges: keep the data form `YYYY-YYYY` or `YYYY-Present`. `generate_cv_sections.year_range` renders every range in the PDF as `YYYY – YYYY` with non-breaking spaces, so a range never splits across lines. Keep awards in descending year order within each type.
+- Grants use `awarder` for the role ("PI" / "Co-PI"). Every approved funding record carries `special: true`, Co-PI included; the website bolds the title for it, while the PDF bolds the PI/Co-PI label regardless. H-PAIR NRL 2.0 (Co-PI, approved 2026-11-23) moved here from service; do not list it under Advisory and Policy as well.
+- Year ranges: keep the data form `YYYY-YYYY` or `YYYY-Present`. `generate_cv_sections.year_range` renders every range in the PDF as `YYYY – YYYY` with non-breaking spaces, so a range never splits across lines. Keep `award` and `grant` entries in descending start-year order; fellowships keep their curated order. The template writes its own ranges (Experience, Other Experience) with the same non-breaking en dash, and a test checks it.
 - Public research funding is a curated selection, not a full project inventory. Retain the approved NRF and FDA records only. Adding another funding record requires explicit approval. Never publish confidential engagements from private evidence.
 
 ### Services (servs.json), Advisory and Policy

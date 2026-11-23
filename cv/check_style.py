@@ -10,9 +10,8 @@ fails = []
 def run(*cmd):
   return sp.run(cmd, capture_output=True, text=True).stdout
 
-# 1. The reviewed October 21 correction has 22 selected contributions and
-#    58 presentation titles (92 venue records), rendered as real lists.
-#    Removing the in-progress section and keeping entries intact yields 12 pages.
+# 1. The November 23, 2026 update has 23 selected contributions and 90 venue
+#    records, rendered as real lists, on 11 pages (12 after the October 21 correction).
 pages = int(re.search(r'Pages:\s+(\d+)', run('pdfinfo', pdf)).group(1))
 if not 6 <= pages <= 12:
   fails.append(f'page count {pages} outside 6-12')

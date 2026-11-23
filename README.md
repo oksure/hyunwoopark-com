@@ -151,7 +151,7 @@ Use `src/data/pubs.json` and `procs.json` for bibliographic facts. Preserve each
 
 `working-papers.json` contains formal working-paper citations with verified authors. `research.json` retains topic-level research records for the website, not the PDF. The standalone Research Systems and Resources block and Patents section have been removed from the PDF and homepage. Existing software and publication entries are preserved.
 
-Public funding is deliberately limited to five approved NRF/FDA records under Selected Research Funding. Do not repopulate the website or PDF from a full internal project inventory. The generator tests pin this public selection.
+Public funding is deliberately limited to six approved NRF/FDA records under Selected Research Funding. Do not repopulate the website or PDF from a full internal project inventory. The generator tests pin this public selection.
 
 The homepage uses its original Chakra presentation. `design.md` and `spec.md` record the content-only update constraint. The briefly added Research, Publications, Teaching and About pages redirect to the homepage. Image provenance is recorded in `docs/research-assets.md`.
 

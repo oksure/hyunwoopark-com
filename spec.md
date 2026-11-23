@@ -36,8 +36,13 @@ The October 21 correction removes Selected Research in Progress from the PDF and
 
 Reconcile the DIAL author, publication-year, publication-category and project-status differences identified in the approved plan. Use authorized access only. If direct editing is unavailable, retain exact page-specific corrections and an importable draft without claiming the live lab site changed.
 
+## 7. Machine-readable profile
+
+`/llms.txt` (short profile and links) and `/llms-full.txt` (the CV as Markdown, with DOIs where the record has one) are generated at build time from `src/data` by `src/lib/machine-profile.ts`, as is the home page JSON-LD graph (ProfilePage, Person and one ScholarlyArticle per journal article and selected conference paper). Do not hand-edit these outputs. `postbuild` runs `scripts/check-machine-profile.mjs`, which fails the build when counts, labels or the JSON-LD article count drift from the records. robots.txt allows all crawlers, including AI crawlers. The Korean CV publication counts come from `cv/kr_stats.py`, and a test compares them with `/bio/resume-ko/`.
+
 ## Changelog
 
 - 2026-10-21: Implement the approved research update with a CV-style Home and separate research pages. Generate shared CV sections and keep teaching labels with their first entry.
 - 2026-10-21 correction: Restore the original page composition and navigation. Remove the added subpages and use the exact label `Lab Homepage`. Keep the updated factual content and PDF.
 - 2026-11-23: Add H-PAIR NRL 2.0 funding (Co-PI, moved from service), the M.AX Alliance data subcommittee co-chair and the 2015 VAHC workshop paper (C33). One unbreakable year-range style in the PDF, awards in year order, local CV pipeline script.
+- 2026-11-23: Add generated `/llms.txt`, `/llms-full.txt` and a JSON-LD graph with every journal article and selected conference paper; post-build consistency check. Korean CV counts from records.

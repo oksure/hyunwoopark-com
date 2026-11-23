@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "postbuild": "node scripts/check-machine-profile.mjs",
     "start": "next start",
     "type-check": "tsc"
   },

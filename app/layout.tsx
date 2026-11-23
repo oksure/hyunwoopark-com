@@ -2,6 +2,7 @@ import Provider from "./provider"
 import Script from "next/script"
 import type { Metadata, Viewport } from "next"
 import { Roboto } from "next/font/google"
+import { jsonLd } from "../src/lib/machine-profile"
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -17,7 +18,10 @@ export const metadata: Metadata = {
   },
   description: "Hyunwoo Park is a Professor at Seoul National University. Research on AI and organizations, human–AI interaction, visual analytics, and causal and graph-based learning.",
   authors: [{ name: "Hyunwoo Park" }],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "text/plain": [{ url: "/llms.txt", title: "Profile for language models" }, { url: "/llms-full.txt", title: "Full CV as text" }] },
+  },
   openGraph: {
     type: "website",
     siteName: "Hyunwoo Park",
@@ -57,52 +61,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ProfilePage",
-            mainEntity: {
-              "@type": "Person",
-              name: "Hyunwoo Park",
-              alternateName: ["박현우", "Hyun-Woo Park"],
-              givenName: "Hyunwoo",
-              familyName: "Park",
-              jobTitle: "Professor",
-              knowsAbout: [
-                "human–AI interaction",
-                "causal inference",
-                "graph-based learning",
-                "visual analytics",
-                "enterprise AI adoption",
-                "AI transformation (AX)",
-                "AI-based knowledge management",
-                "business analytics",
-                "supply chain networks",
-                "technology management",
-              ],
-              worksFor: {
-                "@type": "Organization",
-                name: "Seoul National University",
-                url: "https://snu.ac.kr",
-              },
-              affiliation: {
-                "@type": "Organization",
-                name: "Graduate School of Data Science, Seoul National University",
-                url: "https://gsds.snu.ac.kr",
-              },
-              url: "https://hyunwoopark.com",
-              email: "hyunwoopark@snu.ac.kr",
-              image: "https://zzz.sfo3.cdn.digitaloceanspaces.com/y/Profile_HP_20231115_Standing_Square_256.png",
-              sameAs: [
-                "https://scholar.google.com/citations?user=AbopKDkAAAAJ",
-                "https://www.linkedin.com/in/hyunwoo-park-profile/",
-                "https://github.com/oksure",
-                "https://orcid.org/0000-0001-9818-217X",
-                "https://gsds.snu.ac.kr/people-post/hyunwoo-park/",
-                "https://www.wikidata.org/wiki/Q86546314",
-                "https://hwpark.net",
-              ],
-            },
-          })}}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }}
         />
       </head>
       <body>

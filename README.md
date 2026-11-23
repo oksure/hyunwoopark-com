@@ -141,6 +141,8 @@ python3 cv/generate_cv_sections.py # Generate the Rmd from public records
 bash cv/build.sh CV_Hyunwoo_Park_gen # Build the established CV design
 python3 cv/check_style.py cv/CV_Hyunwoo_Park.pdf # Check fonts, labels and page count
 bash cv/run_pipeline.sh # All CV steps above as CI runs them, plus page renders in $TMPDIR/cv-review
+python3 cv/kr_stats.py # Counts for the Korean CV publications box; a test checks the /bio/resume-ko/ page against them (citations: Google Scholar)
+node scripts/check-machine-profile.mjs # Runs after every build: /llms.txt, /llms-full.txt and the JSON-LD graph must match src/data
 ```
 
 ## Research Content

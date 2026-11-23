@@ -38,7 +38,7 @@ Reconcile the DIAL author, publication-year, publication-category and project-st
 
 ## 7. Machine-readable profile
 
-`/llms.txt` (short profile and links) and `/llms-full.txt` (the CV as Markdown, with DOIs where the record has one) are generated at build time from `src/data` by `src/lib/machine-profile.ts`, as is the home page JSON-LD graph (ProfilePage, Person and one ScholarlyArticle per journal article and selected conference paper). Do not hand-edit these outputs. `postbuild` runs `scripts/check-machine-profile.mjs`, which fails the build when counts, labels or the JSON-LD article count drift from the records. robots.txt allows all crawlers, including AI crawlers. The Korean CV publication counts come from `cv/kr_stats.py`, and a test compares them with `/bio/resume-ko/`.
+`/llms.txt` (short profile and links) and `/llms-full.txt` (the CV as Markdown, with DOIs where the record has one) are generated at build time from `src/data` by `src/lib/machine-profile.ts`, as is the home page JSON-LD graph (ProfilePage, Person and one ScholarlyArticle per journal article and selected conference paper). Do not hand-edit these outputs. `postbuild` runs `scripts/check-machine-profile.mjs`, which fails the build when counts, labels or the JSON-LD article count drift from the records. robots.txt allows all crawlers, including AI crawlers. The same check recomputes the Korean CV publication counts (CS papers: full, Findings and workshop papers at the listed venues, no extended abstracts, one count per title) and compares them with `/bio/resume-ko/`.
 
 ## Changelog
 

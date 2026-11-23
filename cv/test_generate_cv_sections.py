@@ -208,16 +208,6 @@ class CvGenerationTests(unittest.TestCase):
     for found in ranges:
       self.assertRegex(found, r'^\d{4}\u00a0\u2013\u00a0(\d{4}|Present)$')
 
-  def test_korean_cv_counts_match_records(self):
-    from kr_stats import stats
-    n = stats()
-    page = (DATA.parent.parent / 'app' / 'bio' / 'resume-ko' / 'KrCvClient.tsx').read_text()
-    for expected in [f'num="{n["journal"]}편" label="학술지 게재 논문 (국제 {n["international"]}편)"',
-                     f'num="{n["utd_ft"]}편" label="경영학 국제 탑저널 UTD24/FT50"',
-                     f'num="{n["abs"]}편" label="유럽 경영학 탑저널 ABS 등재지"',
-                     f'num="{n["cs_top"]}편" label="CS 탑컨퍼런스']:
-      self.assertIn(expected, page)
-
   def test_public_funding_is_explicitly_curated(self):
     records = json.loads((DATA / 'awards.json').read_text())['items']
     actual = {item['title'] for item in records if item['type'] == 'grant'}

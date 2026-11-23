@@ -19,6 +19,7 @@ for (const paper of papers) {
   for (const link of [paper.link, paper.demo].filter(Boolean)) {
     assert(['https:', 'http:'].includes(new URL(link).protocol), `Invalid link: ${link}`);
   }
+  if (paper.doi) assert(/^10\.\d{4,9}\/\S+$/.test(paper.doi), `Invalid DOI: ${paper.doi}`);
   if (/workshop/i.test(paper.proceedings || '')) assert.equal(paper.recordType, 'workshop');
   if (/Findings/.test(paper.proceedings || '')) assert.equal(paper.recordType, 'findings');
 }

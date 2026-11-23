@@ -23,6 +23,7 @@
       "status": "Accepted",
       "year": "2026",
       "link": "https://arxiv.org/abs/2609.18357",
+      "doi": "10.18653/2026.finnlp-1.59",
       "id": "c-02ecea659061",
       "label": "C31",
       "recordType": "workshop",
@@ -39,7 +40,8 @@
       "cvSelected": true,
       "id": "c-931671e32a10",
       "label": "C30",
-      "recordType": "conference"
+      "recordType": "conference",
+      "doi": "10.18653/2026.emnlp-main.27"
     },
     {
       "type": "conference",
@@ -50,6 +52,7 @@
       "cvSelected": true,
       "year": "2026",
       "link": "https://arxiv.org/abs/2609.18346",
+      "doi": "10.18653/2026.findings-emnlp.25",
       "id": "c-75ee8ae12a6e",
       "label": "C29",
       "recordType": "findings"
@@ -77,7 +80,8 @@
       "cvSelected": true,
       "id": "c-12d5f954e7be",
       "label": "C27",
-      "recordType": "conference"
+      "recordType": "conference",
+      "doi": "10.1145/3830398.3830503"
     },
     {
       "type": "conference",

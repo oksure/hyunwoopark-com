@@ -48,7 +48,8 @@ export const SUMMARY = String(research.intro)
 const tags = (x: Item): string[] => (Array.isArray(x.top) ? x.top : x.top ? [x.top] : []);
 export const doi = (link?: string) =>
   link?.match(/(?:doi\.org\/|\/doi\/(?:abs\/|full\/|pdf\/|epdf\/|book\/)?)(10\.\d{4,9}\/[^\s?#]+)/i)?.[1];
-const ref = (link?: string) => (doi(link) ? ` DOI: ${doi(link)}` : link ? ` ${link}` : "");
+const doiOf = (x: Item): string | undefined => x.doi ?? doi(x.link);
+const ref = (x: Item) => (doiOf(x) ? ` DOI: ${doiOf(x)}` : x.link ? ` ${x.link}` : "");
 const rank = (x: Item) => {
   const t = tags(x);
   const labels = [t.includes("utd24") && "UTD24", t.includes("ft50") && "FT50"].filter(Boolean);
@@ -58,13 +59,13 @@ const rank = (x: Item) => {
 function journalLine(x: Item): string {
   const vol = [x.volume && `${x.volume}`, x.number && `(${x.number})`].filter(Boolean).join("");
   const loc = x.pages ? `, ${x.pages}` : x.articleNo ? `, ${x.articleNo}` : "";
-  return `- [${x.label}] ${x.authors} (${x.year}). ${x.title}. *${x.journal}*${vol ? ` ${vol}` : ""}${loc}.${rank(x)}${ref(x.link)}`;
+  return `- [${x.label}] ${x.authors} (${x.year}). ${x.title}. *${x.journal}*${vol ? ` ${vol}` : ""}${loc}.${rank(x)}${ref(x)}`;
 }
 
 function procLine(x: Item): string {
   const status = x.status ? ` (${x.status})` : "";
   const award = x.award?.length ? ` Award: ${x.award.join(", ")}.` : "";
-  return `- [${x.label}] ${x.authors} (${x.year}). ${x.title}. *${x.proceedings}*${status}.${award}${ref(x.link)}`;
+  return `- [${x.label}] ${x.authors} (${x.year}). ${x.title}. *${x.proceedings}*${status}.${award}${ref(x)}`;
 }
 
 const selectedProcs = () => procs.filter((x) => x.cvSelected);
@@ -159,7 +160,7 @@ ${services}
 const splitAuthors = (s: string) => s.split(/,\s*/).map((a) => a.replace(/[*†‡]/g, "").trim()).filter(Boolean);
 
 function article(x: Item, kind: "journal" | "proceedings"): Item {
-  const id = doi(x.link);
+  const id = doiOf(x);
   return {
     "@type": "ScholarlyArticle",
     "@id": `${SITE}/#${x.id}`,

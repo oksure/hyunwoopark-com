@@ -57,6 +57,7 @@
       "pages": "2152-2165",
       "year": "2026",
       "link": "https://ieeexplore.ieee.org/abstract/document/11165046",
+      "doi": "10.1109/access.2025.3609783",
       "id": "j-1eb525ad7635",
       "label": "J39",
       "recordType": "journal"
@@ -110,6 +111,7 @@
       "pages": "126712",
       "year": "2025",
       "link": "https://www.sciencedirect.com/science/article/pii/S0957417425003343",
+      "doi": "10.1016/j.eswa.2025.126712",
       "top": [
         "abs"
       ],
@@ -146,6 +148,7 @@
       "pages": "e0323300",
       "year": "2025",
       "link": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0323300",
+      "doi": "10.1371/journal.pone.0323300",
       "id": "j-563fdd3cf80b",
       "label": "J34",
       "recordType": "journal"
@@ -193,6 +196,7 @@
       "pages": "114133",
       "year": "2024",
       "link": "https://www.sciencedirect.com/science/article/pii/S0167923623002087",
+      "doi": "10.1016/j.dss.2023.114133",
       "top": [
         "abs3"
       ],
@@ -224,6 +228,7 @@
       "pages": "158311-158321",
       "year": "2024",
       "link": "https://ieeexplore.ieee.org/abstract/document/10716635",
+      "doi": "10.1109/access.2024.3480791",
       "id": "j-d7493a4da79b",
       "label": "J29",
       "recordType": "journal"
@@ -311,6 +316,7 @@
       "pages": "1386-1419",
       "year": "2022",
       "link": "https://aisel.aisnet.org/jais/vol23/iss6/8/",
+      "doi": "10.17705/1jais.00765",
       "top": [
         "abs4*"
       ],
@@ -375,6 +381,7 @@
       "pages": "368-380",
       "year": "2019",
       "link": "https://ieeexplore.ieee.org/document/8424065/",
+      "doi": "10.1109/tem.2018.2855401",
       "top": [
         "abs3"
       ],
@@ -393,6 +400,7 @@
       "pages": "568-582",
       "year": "2019",
       "link": "https://ieeexplore.ieee.org/document/8425782/",
+      "doi": "10.1109/tem.2018.2855435",
       "top": [
         "abs3"
       ],
@@ -410,6 +418,7 @@
       "pages": "79-96",
       "year": "2018",
       "link": "https://www.sciencedirect.com/science/article/pii/S0272696318300664",
+      "doi": "10.1016/j.jom.2018.09.001",
       "top": [
         "utd24",
         "ft50",
@@ -450,6 +459,7 @@
       "number": "2",
       "year": "2018",
       "link": "https://dl.acm.org/citation.cfm?id=3185047",
+      "doi": "10.1145/3185047",
       "cvSelected": true,
       "articleNo": "6",
       "id": "j-40218ecd4146",
@@ -465,6 +475,7 @@
       "pages": "24-36",
       "year": "2018",
       "link": "http://www.sciencedirect.com/science/article/pii/S1566253517305535",
+      "doi": "10.1016/j.inffus.2017.09.013",
       "id": "j-9e821ed05214",
       "label": "J15",
       "recordType": "journal"
@@ -479,6 +490,7 @@
       "pages": "226-235",
       "year": "2018",
       "link": "http://ieeexplore.ieee.org/document/8019835/",
+      "doi": "10.1109/tvcg.2017.2744843",
       "top": [
         "top cs"
       ],
@@ -496,6 +508,7 @@
       "pages": "36-53",
       "year": "2017",
       "link": "http://www.sciencedirect.com/science/article/pii/S0167624516300907",
+      "doi": "10.1016/j.infoecopol.2017.06.006",
       "top": [
         "abs"
       ],
@@ -531,6 +544,7 @@
       "pages": "89-102",
       "year": "2016",
       "link": "http://www.sciencedirect.com/science/article/pii/S0167923616301397",
+      "doi": "10.1016/j.dss.2016.08.003",
       "top": [
         "abs3"
       ],
@@ -549,6 +563,7 @@
       "pages": "64-77",
       "year": "2016",
       "link": "http://www.sciencedirect.com/science/article/pii/S016792361630001X",
+      "doi": "10.1016/j.dss.2016.02.001",
       "top": [
         "abs3"
       ],
@@ -568,6 +583,7 @@
       "pages": "1206-1213",
       "year": "2016",
       "link": "https://ieeexplore.ieee.org/document/7445240/",
+      "doi": "10.1109/tii.2016.2549268",
       "cvSelected": true,
       "id": "j-77af67e48cfe",
       "label": "J9",
@@ -583,6 +599,7 @@
       "pages": "1145-1159",
       "year": "2015",
       "link": "http://www.sciencedirect.com/science/article/pii/S0048733315000396",
+      "doi": "10.1016/j.respol.2015.03.004",
       "top": [
         "ft50",
         "abs4*"
@@ -602,6 +619,7 @@
       "pages": "318-323",
       "year": "2015",
       "link": "http://jamia.oxfordjournals.org/content/22/2/318.abstract",
+      "doi": "10.1093/jamia/ocu016",
       "cvSelected": true,
       "id": "j-c846e775f9c6",
       "label": "J7",
@@ -616,6 +634,7 @@
       "number": "2",
       "year": "2015",
       "link": "http://dl.acm.org/citation.cfm?id=2724730",
+      "doi": "10.1145/2724730",
       "cvSelected": true,
       "articleNo": "6",
       "id": "j-4dbc36151b31",
@@ -632,6 +651,7 @@
       "pages": "41-51",
       "year": "2015",
       "link": "https://ieeexplore.ieee.org/document/7006349/",
+      "doi": "10.1109/mcg.2015.3",
       "cvSelected": true,
       "id": "j-db8efb134a3c",
       "label": "J5",
@@ -647,6 +667,7 @@
       "pages": "537-552",
       "year": "2015",
       "link": "http://www.sciencedirect.com/science/article/pii/S0308596114000627",
+      "doi": "10.1016/j.telpol.2014.04.003",
       "top": [
         "abs"
       ],
@@ -664,6 +685,7 @@
       "pages": "58-72",
       "year": "2014",
       "link": "http://www.sciencedirect.com/science/article/pii/S095070511400015X",
+      "doi": "10.1016/j.knosys.2014.01.004",
       "id": "j-29f728407ede",
       "label": "J3",
       "recordType": "journal"

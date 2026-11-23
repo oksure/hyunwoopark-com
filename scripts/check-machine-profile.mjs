@@ -28,6 +28,11 @@ else {
   if (articles !== pubs.length + procs.length) fail(`JSON-LD has ${articles} articles, expected ${pubs.length + procs.length}`);
   if (!graph.some((n) => n["@type"] === "Person" && n.jobTitle)) fail("JSON-LD Person missing");
 }
+// Personal mobile numbers must never be published (HP 2026-11-23).
+for (const p of ["app/bio/resume-ko/KrCvClient.tsx", "app/bio/BioClient.tsx", "app/layout.tsx"])
+  if (/01[016789][-\u2011 ]?\d{3,4}[-\u2011 ]?\d{4}/.test(read(p))) fail(`${p} contains a mobile phone number`);
+if (/01[016789][-\u2011 ]?\d{3,4}[-\u2011 ]?\d{4}/.test(llms + full)) fail("machine profile contains a mobile phone number");
+
 // Korean CV publications box (/bio/resume-ko/). Citations and h-index come from Google Scholar and are not checked here.
 const DOMESTIC = ["Journal of Navigation and Port Research"];
 const CS_TOP = /\b(CHI|NeurIPS|ICML|KDD|AAAI|EMNLP|UIST|ICDM)\b/;

@@ -150,14 +150,14 @@ export default function KrCvClient() {
 
               <CvSection eyebrow="Publications" title="대표 연구성과">
                 <Box mb={2}>
-                  <StatRow num="39편" label="국제 학술지 게재 논문" />
-                  <StatRow num="9편" label="경영학 국제 탑저널 UTD24/FT50" />
-                  <StatRow num="22편" label="유럽 경영학 탑저널 ABS 등재지" />
-                  <StatRow num="12편" label="CS 탑컨퍼런스 (풀페이퍼+워크숍)" />
-                  <StatRow num="1,800+" label="피인용 횟수 (h-지수 23)" />
+                  <StatRow num="42편" label="학술지 게재 논문 (국제 39편)" />
+                  <StatRow num="10편" label="경영학 국제 탑저널 UTD24/FT50" />
+                  <StatRow num="23편" label="유럽 경영학 탑저널 ABS 등재지" />
+                  <StatRow num="16편" label="CS 탑컨퍼런스 (풀페이퍼+워크숍)" />
+                  <StatRow num="1,900+" label="피인용 횟수 (h-지수 23)" />
                 </Box>
                 <Text fontSize="xs" lineHeight="1.5">
-                  경영학 탑저널(M&SOM, POM, JOM, AMR, RP)과 CS 탑컨퍼런스(CHI, NeurIPS, ICML, KDD, AAAI, EMNLP, UIST)에 동시 게재하는 융합 연구자
+                  경영학 탑저널(M&SOM, POM, JOM, AMR, RP)과 CS 탑컨퍼런스(CHI, NeurIPS, ICML, KDD, AAAI, EMNLP, UIST, ICDM)에 동시 게재하는 융합 연구자
                 </Text>
               </CvSection>
 

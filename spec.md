@@ -12,7 +12,7 @@ Add the verified SMS Research Methods Paper Prize. Select InteractiveKG and Fait
 
 ## 3. Pages
 
-Public funding is limited to five representative NRF/FDA records and labeled Selected Research Funding. Confidential engagements and the broader internal project inventory must not be published. New public funding entries require explicit approval. Remove the entire Patents section from both the website and PDF, including its public summary data and generator path. Preserve source evidence privately.
+Public funding is limited to six representative NRF/FDA records (H-PAIR NRL 2.0 Co-PI added by approval on 2026-11-23) and labeled Selected Research Funding. Confidential engagements and the broader internal project inventory must not be published. New public funding entries require explicit approval. Remove the entire Patents section from both the website and PDF, including its public summary data and generator path. Preserve source evidence privately.
 
 Keep the original single-page CV layout, original navigation and footer. Update the factual content in that layout. HP rejected the added subpages on October 21. Remove Research, Publications, Teaching and About pages and redirect their old addresses to Home. Do not recreate them without a new explicit request. Preserve `/bio/`, `/bio/resume-ko/`, all static legacy projects and the current CV URL. The lab link must say exactly `Lab Homepage` on every viewport.
 
@@ -28,7 +28,7 @@ The PDF generator expands shared awards, grants, teaching, services, software an
 
 Run the TypeScript compiler, production build, record validator and browser tests at mobile and desktop widths. Verify the original filters, menu, theme switching, exact lab link label, redirects and legacy routes. Verify that updated content remains present. Render the old and new CV when changing its content or generator. Inspect page layout, fonts, headers, labels and the style gate results. Release through the existing publish workflow only when the gates pass. Keep all private evidence and QA logs outside public assets.
 
-Keep CV category labels on the same page as their first entry. Use the existing typography and the minimum page-break control needed for this.
+Keep CV category labels on the same page as their first entry. Render every year range in the PDF as `YYYY – YYYY` with non-breaking spaces so it never splits across lines; the data keeps `YYYY-YYYY`. `cv/run_pipeline.sh` runs the CI steps locally in order. Use the existing typography and the minimum page-break control needed for this.
 
 The October 21 correction removes Selected Research in Progress from the PDF and the KDMS student award from shared teaching data. Include the eight previously omitted 2026 workshop, poster and VisNote records, preserving C labels and explicit formats. Add the verified ICML coauthored contributions to presentation records without claiming HP personally presented them. The resulting PDF has 12 pages. Conference lists must parse as Pandoc BulletList nodes. Keep individual citation entries and list paragraphs intact. Render every page and assemble a complete contact sheet for visual review before replacing the public PDF.
 
@@ -40,3 +40,4 @@ Reconcile the DIAL author, publication-year, publication-category and project-st
 
 - 2026-10-21: Implement the approved research update with a CV-style Home and separate research pages. Generate shared CV sections and keep teaching labels with their first entry.
 - 2026-10-21 correction: Restore the original page composition and navigation. Remove the added subpages and use the exact label `Lab Homepage`. Keep the updated factual content and PDF.
+- 2026-11-23: Add H-PAIR NRL 2.0 funding (Co-PI, moved from service), the M.AX Alliance data subcommittee co-chair and the 2015 VAHC workshop paper (C33). One unbreakable year-range style in the PDF, awards in year order, local CV pipeline script.

@@ -117,10 +117,10 @@ class CvGenerationTests(unittest.TestCase):
 
   def test_service_year_suffix(self):
     self.assertEqual(service_text('AOM Ambassador for Asia 2025-Present'),
-                     'AOM Ambassador for Asia, 2025 – Present')
+                     'AOM Ambassador for Asia, 2025\u00a0\u2013\u00a0Present')
     self.assertEqual(service_text('INFORMS Annual Meeting 2023, 2020, 2017'),
                      'INFORMS Annual Meeting, 2017, 2020, 2023')
-    self.assertEqual(service_text('ECAI 2024-2025'), 'ECAI, 2024-2025')
+    self.assertEqual(service_text('ECAI 2024-2025'), 'ECAI, 2024\u00a0\u2013\u00a02025')
     self.assertEqual(service_text('INFORMS – Senior Member'),
                      'INFORMS – Senior Member')
 
@@ -191,10 +191,21 @@ class CvGenerationTests(unittest.TestCase):
                      ['Header', 'BulletList', 'Header', 'BulletList', 'Header', 'BulletList'])
     self.assertEqual(sum(len(item['c']) for item in blocks if item['t'] == 'BulletList'), 3)
 
+  def test_year_ranges_share_one_unbreakable_style(self):
+    from generate_cv_sections import year_range, award_line, service_text
+    for raw in ['2010-2017', '2018\u20132019', '2025 \u2013 Present', '2026-Present']:
+      self.assertRegex(year_range(raw), r'^\d{4}\u00a0\u2013\u00a0(\d{4}|Present)$')
+    self.assertEqual(year_range('2017, 2019'), '2017, 2019')
+    line = award_line({'title': 'Fellow', 'awarder': 'Org', 'year': '2010-2012'}, 'fellowship')
+    self.assertIn('2010\u00a0\u2013\u00a02012', line)
+    self.assertTrue(service_text('Board Member 2025-Present').endswith('2025\u00a0\u2013\u00a0Present'))
+
   def test_public_funding_is_explicitly_curated(self):
     records = json.loads((DATA / 'awards.json').read_text())['items']
     actual = {item['title'] for item in records if item['type'] == 'grant'}
     self.assertEqual(actual, {
+      # HP approved adding H-PAIR NRL 2.0 as Co-PI funding on 2026-11-23 (moved from service).
+      'Korea NRF National Research Lab (NRL 2.0): Human-centered Physical AI Robotics (H-PAIR), Deputy Lead of Human Value (TC4)',
       'Korea NRF Human-in-the-Loop AI Decision-Making Algorithm and Policy',
       'Korea NRF Large-scale AI Model and Platform Optimization Center',
       'Korea NRF Emerging Scholar Program',

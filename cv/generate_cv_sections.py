@@ -136,7 +136,7 @@ def award_line(item, kind):
     if awarder:
       parts.append(f'_{text_tex(awarder)}_')
   if year:
-    parts.append(text_tex(year))
+    parts.append(text_tex(year_range(year)))
   line = '- ' + ', '.join(parts)
   if item.get('notes'):
     line += f' ({text_tex(item["notes"])})'
@@ -183,6 +183,14 @@ SERVICE_YEARS = re.compile(
   r'(?:\s*,\s*\d{4}(?:\s*[-–]\s*(?:\d{4}|Present))?)*)$')
 
 
+YEAR_RANGE = re.compile(r'(\d{4})\s*[-\u2013]\s*(\d{4}|Present)\b')
+
+
+def year_range(value):
+  """One range style everywhere ('2010 – 2017', '2025 – Present'), unbreakable across lines."""
+  return YEAR_RANGE.sub('\\1\u00a0\u2013\u00a0\\2', str(value))
+
+
 def service_text(value):
   """Render a trailing year list as ', 2017, 2019' or ', 2025 – Present'."""
   value = str(value)
@@ -191,7 +199,7 @@ def service_text(value):
     return text_tex(value)
   years = sorted((y.strip() for y in match.group(1).split(',')),
                  key=year_sort_key)
-  years = [re.sub(r'\s*[-–]\s*Present$', ' – Present', y) for y in years]
+  years = [year_range(y) for y in years]
   return f'{text_tex(value[:match.start()])}, {tex(", ".join(years))}'
 
 

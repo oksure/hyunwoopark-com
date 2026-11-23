@@ -10,6 +10,12 @@
     },
     {
       "type": "award",
+      "title": "SNU Grand Quest Competition Award",
+      "awarder": "Seoul National University",
+      "year": "2026"
+    },
+    {
+      "type": "award",
       "title": "Distinguished Service Award",
       "awarder": "INFORMS Technology, Innovation Management and Entrepreneurship Section (TIMES)",
       "year": "2025",
@@ -23,15 +29,9 @@
     },
     {
       "type": "award",
-      "title": "SNU Grand Quest Competition Award",
-      "awarder": "Seoul National University",
-      "year": "2026"
-    },
-    {
-      "type": "award",
       "title": "Elected Member, Policy Studies Division",
       "awarder": "Young Korean Academy of Science and Technology (Y-KAST)",
-      "year": "2024 – Present",
+      "year": "2024-Present",
       "special": true
     },
     {
@@ -153,6 +153,13 @@
     },
     {
       "type": "grant",
+      "title": "Korea NRF National Research Lab (NRL 2.0): Human-centered Physical AI Robotics (H-PAIR), Deputy Lead of Human Value (TC4)",
+      "awarder": "Co-PI",
+      "year": "2026-Present",
+      "special": true
+    },
+    {
+      "type": "grant",
       "title": "Korea NRF Human-in-the-Loop AI Decision-Making Algorithm and Policy",
       "awarder": "Co-PI",
       "year": "2025-2028",
@@ -183,7 +190,7 @@
       "type": "grant",
       "title": "U01 Grant from FDA to NIPTE: Manufacturing Sector Research Initiative",
       "awarder": "Co-PI",
-      "year": "2018–2019",
+      "year": "2018-2019",
       "special": true
     }
   ]

@@ -140,6 +140,7 @@ python3 cv/test_generate_cv_sections.py # Test shared CV rendering
 python3 cv/generate_cv_sections.py # Generate the Rmd from public records
 bash cv/build.sh CV_Hyunwoo_Park_gen # Build the established CV design
 python3 cv/check_style.py cv/CV_Hyunwoo_Park.pdf # Check fonts, labels and page count
+bash cv/run_pipeline.sh # All CV steps above as CI runs them, plus page renders in $TMPDIR/cv-review
 ```
 
 ## Research Content
@@ -154,7 +155,7 @@ Public funding is deliberately limited to five approved NRF/FDA records under Se
 
 The homepage uses its original Chakra presentation. `design.md` and `spec.md` record the content-only update constraint. The briefly added Research, Publications, Teaching and About pages redirect to the homepage. Image provenance is recorded in `docs/research-assets.md`.
 
-The corrected CV occupies 12 pages. It includes 22 selected conference contributions, with workshops and posters explicitly identified. The PDF excludes Selected Research in Progress and the KDMS student award at the owner's request. Formal working papers remain. Times typography, the LaTeX class, ranking badges, J/C labels and page footers remain unchanged. Old presentation records and legacy routes are retained. Do not replace this build with a different CV renderer.
+The corrected CV occupies 11 pages. It includes 23 selected conference contributions, with workshops and posters explicitly identified. The PDF excludes Selected Research in Progress and the KDMS student award at the owner's request. Formal working papers remain. Times typography, the LaTeX class, ranking badges, J/C labels and page footers remain unchanged. Old presentation records and legacy routes are retained. Do not replace this build with a different CV renderer.
 
 Run `python3 cv/render_review.py cv/CV_Hyunwoo_Park.pdf --out-dir cv/review` after compilation. Inspect `all-pages.png` and every enlarged page, including page boundaries. CI retains every page preview, not just the first three. A passing build or text-presence check does not prove that lists render correctly.
 

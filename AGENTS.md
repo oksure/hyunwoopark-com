@@ -38,8 +38,8 @@ This project uses `pnpm` as the package manager. Always use `pnpm` commands inst
 - Bibliographic `id` and J/C `label` fields are stable. Never renumber existing records when filtering or inserting a new item.
 - `recordType` separates papers, Findings, short papers, workshops, abstracts, posters and presentations. Keep acceptance status distinct from publication status.
 - Read `spec.md` and `design.md` before page changes. Use the existing Chakra styles and components.
-- Run `node scripts/validate-data.mjs` and `python3 cv/test_generate_cv_sections.py` after shared-data changes. Run the existing Rmd build for CV changes.
-- The corrected CV is 12 pages with 22 selected conference contributions. Preserve the existing class, fonts, badges, numbering and footers. Render every page and inspect the full review sheet and enlarged pages before publication.
+- Run `node scripts/validate-data.mjs` and `python3 cv/test_generate_cv_sections.py` after shared-data changes. Run the existing Rmd build for CV changes. `bash cv/run_pipeline.sh` runs every CV step in CI order and renders each page to `$TMPDIR/cv-review`.
+- The CV is 11 pages with 23 selected conference contributions (November 2026). Preserve the existing class, fonts, badges, numbering and footers. Render every page and inspect the full review sheet and enlarged pages before publication.
 - Do not restore Selected Research in Progress to the PDF or Youngseok Hwang's KDMS award. Keep formal working papers. Workshop and poster records must retain their explicit venue/format labels.
 - Conference Markdown needs a blank line after each year heading. Test its parsed Pandoc list structure. Keep citation entries and list paragraphs intact across page breaks.
 - `working-papers.json` requires verified authors. Use `research.json` for topic-level work that does not yet have a complete public citation.
@@ -145,7 +145,8 @@ Types: `award`, `fellowship`, `grant`
 
 ### Awards vs. grants (awards.json)
 - The 2002 presidential award (21세기를 이끌 우수인재상) is already listed as "Presidential Scholar". Do not add it again under a translated name.
-- Grants use `awarder` for the role ("PI" / "Co-PI") and `special: true` for PI grants.
+- Grants use `awarder` for the role ("PI" / "Co-PI"). Every approved funding record carries `special: true`, Co-PI included, so the role label is bold. H-PAIR NRL 2.0 (Co-PI, approved 2026-11-23) moved here from service; do not list it under Advisory and Policy as well.
+- Year ranges: keep the data form `YYYY-YYYY` or `YYYY-Present`. `generate_cv_sections.year_range` renders every range in the PDF as `YYYY – YYYY` with non-breaking spaces, so a range never splits across lines. Keep awards in descending year order within each type.
 - Public research funding is a curated selection, not a full project inventory. Retain the approved NRF and FDA records only. Adding another funding record requires explicit approval. Never publish confidential engagements from private evidence.
 
 ### Services (servs.json), Advisory and Policy

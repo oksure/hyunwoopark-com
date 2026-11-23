@@ -351,6 +351,18 @@
     },
     {
       "type": "conference",
+      "title": "A Visual Analytics Approach to Understanding Care Process Variation and Conformance",
+      "authors": "Basole RC, Park H, Gupta M, Braunstein ML, Chau DH, Thompson M",
+      "proceedings": "Proceedings of the 2015 Workshop on Visual Analytics in Healthcare (VAHC)",
+      "year": "2015",
+      "link": "https://doi.org/10.1145/2836034.2836040",
+      "cvSelected": true,
+      "id": "c-ddbdb0cea828",
+      "label": "C33",
+      "recordType": "workshop"
+    },
+    {
+      "type": "conference",
       "title": "Product Innovation Contest on Service Network: Competitive Spillover from Exclusive Dealing",
       "authors": "Park H, Basole RC",
       "proceedings": "Academy of Management Proceedings",

@@ -17,12 +17,13 @@ export const PROFILES: Record<string, string> = {
   "Google Scholar": "https://scholar.google.com/citations?user=AbopKDkAAAAJ",
   ORCID: "https://orcid.org/0000-0001-9818-217X",
   "Graduate School of Data Science faculty page": "https://gsds.snu.ac.kr/people-post/hyunwoo-park/",
-  "DIAL lab": "https://dial.snu.ac.kr",
   LinkedIn: "https://www.linkedin.com/in/hyunwoo-park-profile/",
   GitHub: "https://github.com/oksure",
   Wikidata: "https://www.wikidata.org/wiki/Q86546314",
   "Korean homepage": "https://hwpark.net",
 };
+// Linked from llms.txt but not a profile of the person, so not in JSON-LD sameAs.
+const LAB = { "DIAL lab": "https://dial.snu.ac.kr" };
 
 const TOPICS = [
   "human–AI interaction", "causal inference", "graph-based learning", "visual analytics",
@@ -45,9 +46,13 @@ export const SUMMARY = String(research.intro)
   .replace(/^I study /, "Hyunwoo Park studies ")
   .replace(/\bMy research\b/g, "The research");
 
+// Name markers (*, dagger) are kept but escaped so they do not open Markdown emphasis.
+const mdEscape = (s: string) => s.replace(/\*/g, "\\*");
 const tags = (x: Item): string[] => (Array.isArray(x.top) ? x.top : x.top ? [x.top] : []);
 export const doi = (link?: string) =>
-  link?.match(/(?:doi\.org\/|\/doi\/(?:abs\/|full\/|pdf\/|epdf\/|book\/)?)(10\.\d{4,9}\/[^\s?#]+)/i)?.[1];
+  link
+    ?.match(/(?:doi\.org\/|\/doi\/(?:abs\/|full\/|pdf\/|epdf\/|book\/)?)(10\.\d{4,9}\/[^\s?#]+)/i)?.[1]
+    ?.replace(/\/(?:abstract|full|pdf|epdf)$/i, "");
 const doiOf = (x: Item): string | undefined => x.doi ?? doi(x.link);
 const ref = (x: Item) => (doiOf(x) ? ` DOI: ${doiOf(x)}` : x.link ? ` ${x.link}` : "");
 const rank = (x: Item) => {
@@ -59,13 +64,13 @@ const rank = (x: Item) => {
 function journalLine(x: Item): string {
   const vol = [x.volume && `${x.volume}`, x.number && `(${x.number})`].filter(Boolean).join("");
   const loc = x.pages ? `, ${x.pages}` : x.articleNo ? `, ${x.articleNo}` : "";
-  return `- [${x.label}] ${x.authors} (${x.year}). ${x.title}. *${x.journal}*${vol ? ` ${vol}` : ""}${loc}.${rank(x)}${ref(x)}`;
+  return `- [${x.label}] ${mdEscape(x.authors)} (${x.year}). ${x.title}. *${x.journal}*${vol ? ` ${vol}` : ""}${loc}.${rank(x)}${ref(x)}`;
 }
 
 function procLine(x: Item): string {
   const status = x.status ? ` (${x.status})` : "";
   const award = x.award?.length ? ` Award: ${x.award.join(", ")}.` : "";
-  return `- [${x.label}] ${x.authors} (${x.year}). ${x.title}. *${x.proceedings}*${status}.${award}${ref(x)}`;
+  return `- [${x.label}] ${mdEscape(x.authors)} (${x.year}). ${x.title}. *${x.proceedings}*${status}.${award}${ref(x)}`;
 }
 
 const selectedProcs = () => procs.filter((x) => x.cvSelected);
@@ -88,13 +93,13 @@ export function llmsTxt(): string {
 
 - Current position: ${role}, Seoul National University, Seoul, South Korea (since ${since})
 - Research topics: ${TOPICS.join("; ")}
-- Record: ${c.journal} journal articles (${c.utdFt} in UTD24/FT50 journals) and ${c.selectedProceedings} selected conference papers
+- Record: ${c.journal} journal articles (${c.utdFt} in UTD24/FT50 journals) and ${c.selectedProceedings} selected conference contributions
 - Ph.D. in Industrial Engineering, Georgia Institute of Technology (2015)
 - Contact: hyunwoopark@snu.ac.kr
 
 ## Profile
 
-- [Full CV as text](${SITE}/llms-full.txt): positions, education, all journal articles with DOIs, conference papers, funding, awards and service
+- [Full CV as text](${SITE}/llms-full.txt): positions, education, all journal articles with DOIs, conference contributions, funding, awards and service
 - [Homepage](${SITE}/): the same CV as a web page
 - [CV (PDF)](${CV_PDF})
 - [Speaker and media kit](${SITE}/bio/): short and standard biographies in English and Korean
@@ -102,12 +107,12 @@ export function llmsTxt(): string {
 
 ## Other profiles
 
-${Object.entries(PROFILES).map(([k, v]) => `- [${k}](${v})`).join("\n")}
+${Object.entries({ ...PROFILES, ...LAB }).map(([k, v]) => `- [${k}](${v})`).join("\n")}
 `;
 }
 
 function detailBlock(items: Item[]): string {
-  return items.map((x) => `### ${x.institution}\n\n${x.details.map((d: string) => `- ${d}`).join("\n")}`).join("\n\n");
+  return items.map((x) => `### ${x.institution}\n\n${x.details.map((d: string) => (d.startsWith("- ") ? `  ${d}` : `- ${d}`)).join("\n")}`).join("\n\n");
 }
 
 export function llmsFullTxt(): string {
@@ -131,7 +136,7 @@ Numbered as on the CV (newest first). UTD24 and FT50 marks follow the UT Dallas 
 
 ${pubs.map(journalLine).join("\n")}
 
-## Selected conference papers
+## Selected conference contributions
 
 ${selectedProcs().map(procLine).join("\n")}
 

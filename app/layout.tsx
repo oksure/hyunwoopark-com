@@ -2,7 +2,6 @@ import Provider from "./provider"
 import Script from "next/script"
 import type { Metadata, Viewport } from "next"
 import { Roboto } from "next/font/google"
-import { jsonLd } from "../src/lib/machine-profile"
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -58,12 +57,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={roboto.className} suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }}
-        />
-      </head>
       <body>
         <Provider>{children}</Provider>
         <Script

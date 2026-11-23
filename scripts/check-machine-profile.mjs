@@ -1,5 +1,6 @@
 // Post-build check: /llms.txt, /llms-full.txt and the JSON-LD graph match src/data.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const data = (f) => JSON.parse(read(`src/data/${f}.json`)).items;
@@ -14,11 +15,21 @@ const llms = read(".next/server/app/llms.txt.body");
 const full = read(".next/server/app/llms-full.txt.body");
 const home = read(".next/server/app/index.html");
 
-if (!llms.includes(`${pubs.length} journal articles (${utdFt} in UTD24/FT50 journals) and ${procs.length} selected conference papers`))
+if (!llms.includes(`${pubs.length} journal articles (${utdFt} in UTD24/FT50 journals) and ${procs.length} selected conference contributions`))
   fail("llms.txt record line does not match pubs.json/procs.json");
 for (const x of [...pubs, ...procs]) if (!full.includes(`[${x.label}] `)) fail(`llms-full.txt is missing ${x.label}`);
 if (/\bI study\b|\bMy research\b/.test(llms + full)) fail("first-person text in machine profile");
 if (/—|·/.test(llms + full)) fail("em dash or middle dot in machine profile");
+if (/\bundefined\b|\bnull\b|NaN/.test(llms + full)) fail("machine profile contains undefined, null or NaN");
+// DOIs: bare, and never a publisher page suffix such as /abstract.
+for (const m of full.matchAll(/DOI: (\S+?)\.?$/gm)) {
+  const d = m[1];
+  if (!/^10\.\d{4,9}\/\S+$/.test(d) || /\/(abstract|full|pdf|epdf)$/i.test(d)) fail(`malformed DOI in llms-full.txt: ${d}`);
+}
+// Hardcoded title and degree must follow the records.
+const exps = data("exps"), edus = data("edus");
+if (!/^Professor,/.test(exps[0].details[0])) fail(`exps.json current role "${exps[0].details[0]}" no longer matches jobTitle "Professor"`);
+if (!/^Ph\.D\. in Industrial Engineering\b.*\b2015$/.test(edus[0].details[0])) fail("edus.json first degree no longer matches the Ph.D. line in the machine profile");
 
 const ld = home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
 if (!ld) fail("no JSON-LD on the home page");
@@ -28,10 +39,18 @@ else {
   if (articles !== pubs.length + procs.length) fail(`JSON-LD has ${articles} articles, expected ${pubs.length + procs.length}`);
   if (!graph.some((n) => n["@type"] === "Person" && n.jobTitle)) fail("JSON-LD Person missing");
 }
-// Personal mobile numbers must never be published (HP 2026-11-23).
-for (const p of ["app/bio/resume-ko/KrCvClient.tsx", "app/bio/BioClient.tsx", "app/layout.tsx"])
-  if (/01[016789][-\u2011 ]?\d{3,4}[-\u2011 ]?\d{4}/.test(read(p))) fail(`${p} contains a mobile phone number`);
-if (/01[016789][-\u2011 ]?\d{3,4}[-\u2011 ]?\d{4}/.test(llms + full)) fail("machine profile contains a mobile phone number");
+// Personal mobile numbers must never be published (HP 2026-11-23): every built page, the machine profile and the Korean CV PDF.
+const MOBILE = /(?<!\d)(?:\+82[-.\u2011 ]?(?:\(0\))?|0)1[016789][-.\u2011 ]?\d{3,4}[-.\u2011 ]?\d{4}(?!\d)/;
+const html = (dir) => readdirSync(new URL(`../${dir}`, import.meta.url), { recursive: true }).filter((f) => f.endsWith(".html")).map((f) => `${dir}/${f}`);
+for (const p of html(".next/server/app")) if (MOBILE.test(read(p))) fail(`${p} contains a mobile phone number`);
+if (MOBILE.test(llms + full)) fail("machine profile contains a mobile phone number");
+const cvPdf = new URL("../public/assets/cv_kr.pdf", import.meta.url).pathname;
+let pdfText = null;
+try { pdfText = execFileSync("pdftotext", ["-layout", cvPdf, "-"], { encoding: "utf8" }); } catch {}
+if (pdfText === null) {
+  if (process.env.GITHUB_ACTIONS) fail("pdftotext is missing, so public/assets/cv_kr.pdf was not checked for a mobile number");
+  else console.warn("machine-profile: pdftotext not found, skipped the Korean CV PDF phone check (CI runs it)");
+} else if (MOBILE.test(pdfText)) fail("public/assets/cv_kr.pdf contains a mobile phone number");
 
 // Korean CV publications box (/bio/resume-ko/). Citations and h-index come from Google Scholar and are not checked here.
 const DOMESTIC = ["Journal of Navigation and Port Research"];

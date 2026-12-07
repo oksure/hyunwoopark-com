@@ -13,9 +13,6 @@
     "dark": true,
     "allow_console": [
       "Cookie .__cf_bm. has been rejected for invalid domain"
-    ],
-    "allow_page_error": [
-      "Minified React error #418"
     ]
   },
   "tiers": {

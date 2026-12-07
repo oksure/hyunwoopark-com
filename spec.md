@@ -47,3 +47,4 @@ Reconcile the DIAL author, publication-year, publication-category and project-st
 - 2026-11-23: Add H-PAIR NRL 2.0 funding (Co-PI, moved from service), the M.AX Alliance data subcommittee co-chair and the 2015 VAHC workshop paper (C33). One unbreakable year-range style in the PDF, awards in year order, local CV pipeline script.
 - 2026-11-23: Add generated `/llms.txt`, `/llms-full.txt` and a JSON-LD graph with every journal article and selected conference paper; post-build consistency check. Korean CV counts from records.
 - 2026-11-23: DOIs for all 42 journal articles (26 added from Crossref, each confirmed at doi.org); mobile number removed from the public Korean CV.
+- 2026-12-07: Server-render Emotion styles through a registry (`useServerInsertedHTML`, compat cache) so inline body styles no longer move during hydration. This removes the intermittent React #418 in Firefox; webqa no longer allows it.

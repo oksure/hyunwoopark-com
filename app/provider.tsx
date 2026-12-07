@@ -4,6 +4,7 @@ import { ChakraProvider, createSystem, defaultConfig, Flex, Box } from "@chakra-
 import { ThemeProvider } from "next-themes"
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
+import EmotionRegistry from "./emotion-registry"
 
 const system = createSystem(defaultConfig, {
   globalCss: {
@@ -18,6 +19,7 @@ const system = createSystem(defaultConfig, {
 
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
+    <EmotionRegistry>
     <ChakraProvider value={system}>
       <ThemeProvider attribute="class" disableTransitionOnChange>
         <Flex direction="column" minH="100vh" letterSpacing="0">
@@ -29,6 +31,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
         </Flex>
       </ThemeProvider>
     </ChakraProvider>
+    </EmotionRegistry>
   )
 }
 

@@ -160,7 +160,7 @@ The corrected CV occupies 11 pages. It includes 23 selected conference contribut
 
 Run `python3 cv/render_review.py cv/CV_Hyunwoo_Park.pdf --out-dir cv/review` after compilation. Inspect `all-pages.png` and every enlarged page, including page boundaries. CI retains every page preview, not just the first three. A passing build or text-presence check does not prove that lists render correctly.
 
-The dev and build scripts use Webpack. Production Turbopack builds reproduced a Chakra/Emotion hydration mismatch on the additional routes. This follows the [Chakra Next.js integration guidance](https://chakra-ui.com/docs/get-started/frameworks/next-app#hydration-errors-turbopack). Keep the browser console regression check when changing bundlers.
+The dev and build scripts use Webpack. Production Turbopack builds reproduced a Chakra/Emotion hydration mismatch on the additional routes. This follows the [Chakra Next.js integration guidance](https://chakra-ui.com/docs/get-started/frameworks/next-app#hydration-errors-turbopack). Keep the browser console regression check when changing bundlers. `app/emotion-registry.tsx` streams Emotion's rules into the document head during SSR; without it Firefox intermittently reported React #418 because Emotion moved inline body styles while React hydrated.
 
 ## Deployment
 

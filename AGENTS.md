@@ -88,6 +88,7 @@ The `next.config.js` includes extensive rewrites for legacy versions (`/v1`, `/v
 8. **For loops** - Always add `key` prop to elements rendered inside Chakra's `<For>` component
 9. **Heading hierarchy** - Sidebar name is the only `<h1>`; section titles (Experience, Publications, ...) are `<h2>`; sub-groups (years, degree groups) are `<h3>`. Don't reintroduce h4-under-h2 skips.
 10. **OG image** - `/app/opengraph-image.tsx` generates the 1200x630 social preview at build time (next/og ImageResponse). Update it if title/affiliation changes.
+11. **Emotion registry** - `app/emotion-registry.tsx` wraps the app in an Emotion cache in compat mode and flushes the collected rules through `useServerInsertedHTML`. Do not remove it. With Emotion's default cache, SSR put each rule in an inline `<style>` in the body and the browser cache moved those nodes into `<head>` while React was still hydrating, so React found a `<style>` where next-themes' script should be (React #418, mostly Firefox, about 4% of production loads). With the registry: 0 of 240 Firefox loads failed, against 8 of 180 before. `next dev` in Firefox still shows a Chakra useId mismatch; production builds do not, and webqa tests the production build.
 
 ## Data Conventions
 

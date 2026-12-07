@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@chakra-ui/react": "^3.8.0",
+    "@emotion/cache": "11.14.0",
     "@emotion/react": "^11.14.0",
     "@types/node": "^22.7.4",
     "@types/react": "^18.3.11",

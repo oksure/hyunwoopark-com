@@ -11,9 +11,19 @@ const procs = data("procs").filter((x) => x.cvSelected);
 const tags = (x) => (Array.isArray(x.top) ? x.top : x.top ? [x.top] : []);
 const utdFt = pubs.filter((x) => tags(x).some((t) => t === "utd24" || t === "ft50")).length;
 
-const llms = read(".next/server/app/llms.txt.body");
-const full = read(".next/server/app/llms-full.txt.body");
-const home = read(".next/server/app/index.html");
+// Prerendered output: `next build` leaves it in .next/server/app/<route>.<ext>. On Vercel, Next 16.5+
+// runs Vercel's build adapter (NEXT_ENABLE_ADAPTER=1), which moves it to
+// .next/output/functions/<route>.prerender-fallback.<ext> before postbuild runs.
+const APP = ".next/server/app", ADAPTED = ".next/output/functions";
+const has = (p) => existsSync(new URL(`../${p}`, import.meta.url));
+const built = (route, ext) => {
+  const p = [`${APP}/${route}.${ext}`, `${ADAPTED}/${route}.prerender-fallback.${ext}`].find(has);
+  if (!p) { fail(`no build output for /${route} in ${APP} or ${ADAPTED}`); return ""; }
+  return read(p);
+};
+const llms = built("llms.txt", "body");
+const full = built("llms-full.txt", "body");
+const home = built("index", "html");
 
 if (!llms.includes(`${pubs.length} journal articles (${utdFt} in UTD24/FT50 journals) and ${procs.length} selected conference contributions`))
   fail("llms.txt record line does not match pubs.json/procs.json");
@@ -48,7 +58,9 @@ else {
 const SEP = "[-.\\s\\u2010-\\u2015\\u2212)]{0,3}";
 const MOBILE = new RegExp(`(?<!\\d)(?:\\+?82${SEP}(?:\\(?0\\)?${SEP})?|0)1[016789]${SEP}\\d{3,4}${SEP}\\d{4}(?!\\d)`);
 const html = (dir) => readdirSync(new URL(`../${dir}`, import.meta.url), { recursive: true }).filter((f) => f.endsWith(".html")).map((f) => `${dir}/${f}`);
-for (const p of [...html(".next/server/app"), ...html("public")]) if (MOBILE.test(read(p))) fail(`${p} contains a mobile phone number`);
+const builtHtml = [APP, ADAPTED].filter(has).flatMap(html);
+if (builtHtml.length < 3) fail(`only ${builtHtml.length} built HTML pages found, so the phone check did not cover the site`);
+for (const p of [...builtHtml, ...html("public")]) if (MOBILE.test(read(p))) fail(`${p} contains a mobile phone number`);
 if (MOBILE.test(llms + full)) fail("machine profile contains a mobile phone number");
 const cvPdf = new URL("../public/assets/cv_kr.pdf", import.meta.url).pathname;
 let pdfText = null;

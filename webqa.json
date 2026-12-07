@@ -36,7 +36,6 @@
   },
   "suites": [],
   "update": {
-    "install": "pnpm install --frozen-lockfile",
     "test": "pnpm run type-check",
     "push_deploys": true,
     "deployment_env": "Production",

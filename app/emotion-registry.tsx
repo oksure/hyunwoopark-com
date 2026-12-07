@@ -15,30 +15,40 @@ export default function EmotionRegistry({ children }: { children: React.ReactNod
     const cache = createCache({ key: "css" })
     cache.compat = true
     const insert = cache.insert
-    let names: string[] = []
+    let inserted: { name: string; isGlobal: boolean }[] = []
     cache.insert = (...args) => {
-      const serialized = args[1]
-      if (cache.inserted[serialized.name] === undefined) names.push(serialized.name)
+      const [selector, serialized] = args
+      if (cache.inserted[serialized.name] === undefined) {
+        inserted.push({ name: serialized.name, isGlobal: !selector })
+      }
       return insert(...args)
     }
     const flush = () => {
-      const flushed = names
-      names = []
+      const flushed = inserted
+      inserted = []
       return flushed
     }
     return { cache, flush }
   })
 
+  // Global rules get their own `<key>-global <name>` tag, the one <Global> looks for on the client;
+  // inside the shared tag the client would not find them and would insert them a second time.
   useServerInsertedHTML(() => {
     const flushed = registry.flush()
     if (flushed.length === 0) return null
-    const css = flushed.map((name) => registry.cache.inserted[name]).filter((rule) => typeof rule === "string").join("")
+    const { key, inserted } = registry.cache
+    const rules = (name: string) => (typeof inserted[name] === "string" ? (inserted[name] as string) : "")
+    const globals = flushed.filter((entry) => entry.isGlobal)
+    const names = flushed.filter((entry) => !entry.isGlobal).map((entry) => entry.name)
     return (
-      <style
-        key={registry.cache.key}
-        data-emotion={`${registry.cache.key} ${flushed.join(" ")}`}
-        dangerouslySetInnerHTML={{ __html: css }}
-      />
+      <>
+        {globals.map(({ name }) => (
+          <style key={name} data-emotion={`${key}-global ${name}`} dangerouslySetInnerHTML={{ __html: rules(name) }} />
+        ))}
+        {names.length > 0 && (
+          <style data-emotion={`${key} ${names.join(" ")}`} dangerouslySetInnerHTML={{ __html: names.map(rules).join("") }} />
+        )}
+      </>
     )
   })
 

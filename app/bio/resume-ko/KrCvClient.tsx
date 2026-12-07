@@ -22,11 +22,11 @@ export default function KrCvClient() {
             <FaArrowLeft /> Back to Bio
           </Link>
           <Tooltip content="PDF 다운로드">
-            <Link href="/assets/cv_kr.pdf" target="_blank" rel="noopener noreferrer">
-              <IconButton variant="surface" aria-label="Download PDF">
+            <IconButton asChild variant="surface" aria-label="Download PDF">
+              <Link href="/assets/cv_kr.pdf" target="_blank" rel="noopener noreferrer">
                 <FaFilePdf />
-              </IconButton>
-            </Link>
+              </Link>
+            </IconButton>
           </Tooltip>
         </HStack>
 

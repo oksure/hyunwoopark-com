@@ -1,0 +1,45 @@
+{
+  "build": "pnpm run build",
+  "serve": "pnpm exec next start --hostname 127.0.0.1 --port {port}",
+  "live_url": "https://hyunwoopark.com/",
+  "baseline": "tests/webqa-baseline.json",
+  "generic": {
+    "pages": [
+      "/",
+      "/bio/",
+      "/bio/resume-ko/"
+    ],
+    "touch": true,
+    "dark": true,
+    "allow_console": [
+      "Cookie .__cf_bm. has been rejected for invalid domain"
+    ],
+    "allow_page_error": [
+      "Minified React error #418"
+    ]
+  },
+  "tiers": {
+    "full": {
+      "engines": "all",
+      "viewports": "desktop,laptop,tablet,phone",
+      "breakpoints": true
+    },
+    "quick": {
+      "engines": "all",
+      "viewports": "desktop,phone"
+    },
+    "live": {
+      "engines": "chromium,webkit",
+      "viewports": "desktop,phone",
+      "dark": false
+    }
+  },
+  "suites": [],
+  "update": {
+    "install": "pnpm install --frozen-lockfile",
+    "test": "pnpm run type-check",
+    "push_deploys": true,
+    "deployment_env": "Production",
+    "deploy_wait": 10
+  }
+}

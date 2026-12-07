@@ -40,39 +40,39 @@ export default function Sidebar() {
         </Link>
         <Stack mt={6} direction="row" gap={4} flexWrap="wrap" justifyContent="center">
           <Tooltip content="Google Scholar">
-            <Link href="https://scholar.google.com/citations?user=AbopKDkAAAAJ" target="_blank">
-              <IconButton variant="surface" aria-label="Google Scholar">
+            <IconButton asChild variant="surface" aria-label="Google Scholar">
+              <Link href="https://scholar.google.com/citations?user=AbopKDkAAAAJ" target="_blank">
                 <FaGoogle />
-              </IconButton>
-            </Link>
+              </Link>
+            </IconButton>
           </Tooltip>
           <Tooltip content="LinkedIn">
-            <Link href="https://www.linkedin.com/in/hyunwoo-park-profile/" target="_blank">
-              <IconButton variant="surface" aria-label="LinkedIn">
+            <IconButton asChild variant="surface" aria-label="LinkedIn">
+              <Link href="https://www.linkedin.com/in/hyunwoo-park-profile/" target="_blank">
                 <FaLinkedinIn />
-              </IconButton>
-            </Link>
+              </Link>
+            </IconButton>
           </Tooltip>
           <Tooltip content="GitHub">
-            <Link href="https://github.com/oksure" target="_blank">
-              <IconButton variant="surface" aria-label="GitHub">
+            <IconButton asChild variant="surface" aria-label="GitHub">
+              <Link href="https://github.com/oksure" target="_blank">
                 <FaGithub />
-              </IconButton>
-            </Link>
+              </Link>
+            </IconButton>
           </Tooltip>
           <Tooltip content="ORCID">
-            <Link href="https://orcid.org/0000-0001-9818-217X" target="_blank">
-              <IconButton variant="surface" aria-label="ORCID">
+            <IconButton asChild variant="surface" aria-label="ORCID">
+              <Link href="https://orcid.org/0000-0001-9818-217X" target="_blank">
                 <FaOrcid />
-              </IconButton>
-            </Link>
+              </Link>
+            </IconButton>
           </Tooltip>
           <Tooltip content="Official School Profile">
-            <Link href="https://gsds.snu.ac.kr/people-post/hyunwoo-park/" target="_blank">
-              <IconButton variant="surface" aria-label="Official School Profile">
+            <IconButton asChild variant="surface" aria-label="Official School Profile">
+              <Link href="https://gsds.snu.ac.kr/people-post/hyunwoo-park/" target="_blank">
                 <FaUniversity />
-              </IconButton>
-            </Link>
+              </Link>
+            </IconButton>
           </Tooltip>
         </Stack>
       </VStack>

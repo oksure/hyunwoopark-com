@@ -154,7 +154,7 @@ export default function KrCvClient() {
                   <StatRow num="10편" label="경영학 국제 탑저널 UTD24/FT50" />
                   <StatRow num="23편" label="유럽 경영학 탑저널 ABS 등재지" />
                   <StatRow num="14편" label="CS 탑컨퍼런스 (풀페이퍼+워크숍)" />
-                  <StatRow num="1,900+" label="피인용 횟수 (h-지수 23)" />
+                  <StatRow num="1,950+" label="피인용 횟수 (h-지수 24)" />
                 </Box>
                 <Text fontSize="xs" lineHeight="1.5">
                   경영학 주요 학술지(M&SOM, POM, JOM, AMR, Research Policy, IJOC)와 컴퓨터과학 주요 학술대회(NeurIPS, KDD, CHI, UIST, EMNLP, ICDM)에 연구성과 발표

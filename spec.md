@@ -42,6 +42,8 @@ Reconcile the DIAL author, publication-year, publication-category and project-st
 
 ## Changelog
 
+- 2026-12-18: Refresh four published conference records and add four presentations. Keep 30 selected journal entries and 23 conference contributions on 11 pages with spacing scoped to the presentation list. Keep the public Korean one-page PDF and web resume aligned on the SMS award, TC4 role and research summary.
+
 - 2026-10-21: Implement the approved research update with a CV-style Home and separate research pages. Generate shared CV sections and keep teaching labels with their first entry.
 - 2026-10-21 correction: Restore the original page composition and navigation. Remove the added subpages and use the exact label `Lab Homepage`. Keep the updated factual content and PDF.
 - 2026-11-23: Add H-PAIR NRL 2.0 funding (Co-PI, moved from service), the M.AX Alliance data subcommittee co-chair and the 2015 VAHC workshop paper (C33). One unbreakable year-range style in the PDF, awards in year order, local CV pipeline script.

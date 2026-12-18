@@ -2,6 +2,17 @@
   "title": "Conference Presentations",
   "items": [
     {
+      "title": "Breakthrough Scientific Tools: Unequal Impact on Research Trajectories across Career Stages",
+      "conferences": [
+        {"name": "DSI Annual Meeting", "location": "San Francisco, CA, USA", "year": "2026"},
+        {"name": "14th AIEA-NBER Conference on Innovation and Entrepreneurship (presented by Hyun Ju Jung)", "location": "Singapore", "year": "2026"}
+      ]
+    },
+    {
+      "title": "New Research Instruments and Scientists: Unequal Impact on Research Trajectories across Career-Stage",
+      "conferences": [{"name": "INFORMS MSOM Conference, TIE SIG Day", "location": "Boston, MA, USA", "year": "2026"}]
+    },
+    {
       "title": "Diagnosing Failure Modes in MCP Tool-Using Agents: A Stage-Aware Taxonomy and Evidence-Gap Interventions",
       "conferences": [{"name": "ICML Workshop on FAGEN", "location": "Seoul, Korea", "year": "2026"}]
     },
@@ -196,6 +207,7 @@
     {
       "title": "Firm-Level Small-Worldliness: Exploring the Structural Characteristics and Performance Effects",
       "conferences": [
+        {"name": "DSI Annual Meeting", "location": "San Francisco, CA, USA", "year": "2026"},
         {
           "name": "POMS Annual Meeting",
           "location": "Atlanta, GA",

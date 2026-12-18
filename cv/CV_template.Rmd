@@ -147,8 +147,13 @@ webcolor <- "black"
 
 
 # Conference Presentations
+
+\begingroup
+\linespread{0.94}\selectfont
+
 <!--GEN:CONFS-->
 
+\endgroup
 
 
 # Other Research and Professional Experience

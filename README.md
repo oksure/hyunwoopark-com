@@ -150,6 +150,8 @@ Use `src/data/pubs.json` and `procs.json` for bibliographic facts. Preserve each
 
 `recordType` distinguishes journals, conference papers, Findings, short papers, workshops, abstracts, posters and presentations. `status` records acceptance or publication state separately. `cvSelected` controls inclusion in the selected PDF sections.
 
+For a published conference contribution, replace the acceptance marker with the publisher link and page range. In `confs.json`, group repeat presentations under the same title and credit a different presenter in the relevant event, not the shared title.
+
 `working-papers.json` contains formal working-paper citations with verified authors. `research.json` retains topic-level research records for the website, not the PDF. The standalone Research Systems and Resources block and Patents section have been removed from the PDF and homepage. Existing software and publication entries are preserved.
 
 Public funding is deliberately limited to six approved NRF/FDA records under Selected Research Funding. Do not repopulate the website or PDF from a full internal project inventory. The generator tests pin this public selection.

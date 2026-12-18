@@ -130,8 +130,8 @@ export default function KrCvClient() {
 
               <CvSection eyebrow="Research Portfolio" title="주요 연구과제">
                 <CvCluster cap="AI 정책과 사회적 영향." items="인간 전문성과 알고리즘을 잇는 협력적 의사결정 정책 연구 (교육부 SSK, 2025–2028), 경제안보 지수개발과 리스크 분석 (서울대 국가미래전략원, 2022–2026), AI 공존 사회 연구와 행정안전부 조직관리 개선 연구 (2026)" />
-                <CvCluster cap="AI 핵심 역량." items="Physical AI 국가연구소(NRL 2.0) 인간가치 분과(TC4) 공동리더 (과기정통부, 2026–), 초거대 AI 모델 및 플랫폼 최적화 센터 (과기정통부 선도연구센터 ERC, 2023–2026), 그래프 신경망 기반 창업생태계와 공급사슬망 구조분석 (과기정통부 우수신진연구, 2022–2027)" />
-                <CvCluster cap="AI 인재양성." items="LLM 기반 생성 AI 인재양성 (과기정통부 IITP, 2024–2027), 의료 인공지능 특화 융합인재 양성 (보건복지부, 2025–2026), 군 작전 AI 의사결정 지원 체계 (과기정통부 IITP, 2026)" />
+                <CvCluster cap="AI 핵심 역량." items="Physical AI 국가연구소(NRL 2.0) 인간가치 분과(TC4) 부리더 (과기정통부, 2026–), 초거대 AI 모델 및 플랫폼 최적화 센터 (과기정통부 선도연구센터 ERC, 2023–2026), 그래프 신경망 기반 창업생태계와 공급사슬망 구조분석 (과기정통부 우수신진연구, 2022–2027)" />
+                <CvCluster cap="AI 인재양성." items="LLM 기반 생성 AI 인재양성 (과기정통부 IITP, 2024–2027), 의료 인공지능 특화 융합인재 양성 (보건복지부, 2025–2026)" />
                 <CvCluster cap="제조와 산업 AX." items="삼성전자 반도체 FAB 공급망 및 공정 품질 AI 시스템 개발 (2023–2026), 해양 산업 데이터 이상탐지 연구 시리즈 (해양수산부, 선박해양플랜트연구소, 2021–2026), 해외송금 이상거래 탐지(FDS) (서울시, 2021–2026)" />
                 <CvCluster cap="의약품 제조 품질과 규제 AI." items="미국 FDA 의약품 제조 품질 연구 과제 (미국 FDA, 2018–2021), 멀티오믹스 AI 의약품 효능과 부작용 예측 (식약처, 2026)" />
               </CvSection>
@@ -157,7 +157,7 @@ export default function KrCvClient() {
                   <StatRow num="1,900+" label="피인용 횟수 (h-지수 23)" />
                 </Box>
                 <Text fontSize="xs" lineHeight="1.5">
-                  경영학 탑저널(M&SOM, POM, JOM, AMR, RP)과 CS 탑컨퍼런스(CHI, NeurIPS, ICML, KDD, AAAI, EMNLP, UIST, ICDM)에 동시 게재하는 융합 연구자
+                  경영학 주요 학술지(M&SOM, POM, JOM, AMR, Research Policy, IJOC)와 컴퓨터과학 주요 학술대회(NeurIPS, KDD, CHI, UIST, EMNLP, ICDM)에 연구성과 발표
                 </Text>
               </CvSection>
 
@@ -175,7 +175,8 @@ export default function KrCvClient() {
           {/* Awards band */}
           <Box bg="var(--wash)" borderLeft="2.5px solid var(--prussian)" p={3} mt={4} fontSize="sm" lineHeight="1.5">
             <Text fontWeight="700" color="var(--prussian)" mb={1}>수상</Text>
-            <Text>미국경영학회(AOM): OCIS Best Paper (2017), TIM Best Student Paper (2015), OSCM Best Paper Finalist (2020)</Text>
+            <Text>전략경영학회(SMS): Research Methods Paper Prize (2026)</Text>
+            <Text mt={1}>미국경영학회(AOM): OCIS Best Paper (2017), TIM Best Student Paper (2015), OSCM Best Paper Finalist (2020)</Text>
             <Text mt={1}>미국경영과학회(INFORMS): TIMES Best Dissertation Runner-up (2017), TIMES Distinguished Service Award (2025), IJOC Meritorious Reviewer (2025)</Text>
             <Text mt={1}>SNU 그랜드퀘스트 공모전 수상 (2026), 21세기를 이끌 우수인재상 (2002), 국제화학올림피아드 금메달 (2001)</Text>
             <Text mt={2}><Text as="span" fontWeight="700" color="var(--prussian)">장학.</Text> 한국고등교육재단 학부 및 박사 해외유학 장학생 (2002–2015), 삼성장학회 해외유학 장학생 (2008–2010)</Text>
